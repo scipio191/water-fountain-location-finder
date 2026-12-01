@@ -3,8 +3,17 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import express from 'express'
 import itemsRouter from './routes/items.js'
+import fountainsRouter from './routes/fountains.js'
+import geocodeRouter from './routes/geocode.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
+
+// Load backend/.env if it exists (holds GOOGLE_MAPS_SERVER_KEY, PORT, ...)
+const envFile = path.resolve(__dirname, '../.env')
+if (fs.existsSync(envFile)) {
+  process.loadEnvFile(envFile)
+}
+
 const PORT = process.env.PORT ?? 3000
 
 const app = express()
@@ -16,6 +25,8 @@ app.get('/api/health', (req, res) => {
 })
 
 app.use('/api/items', itemsRouter)
+app.use('/api/fountains', fountainsRouter)
+app.use('/api/geocode', geocodeRouter)
 
 // Any other /api path is a 404 (JSON, not the frontend's index.html)
 app.use('/api', (req, res) => {

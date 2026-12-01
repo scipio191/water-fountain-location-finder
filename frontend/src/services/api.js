@@ -1,6 +1,7 @@
 // Thin wrapper around fetch for talking to the backend.
 // In development, Vite proxies /api to the backend (see vite.config.js).
-const BASE_URL = import.meta.env.VITE_API_URL ?? '/api'
+// `||` (not `??`) so an empty VITE_API_URL= line in .env.local still falls back.
+const BASE_URL = import.meta.env.VITE_API_URL || '/api'
 
 export async function request(path, options = {}) {
   const response = await fetch(`${BASE_URL}${path}`, {

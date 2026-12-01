@@ -40,6 +40,30 @@ npm run dev     # runs the API and the frontend together
 During development Vite proxies any `/api/...` request to the backend, so the
 frontend just calls `fetch('/api/...')` with no CORS setup.
 
+## Google Maps setup
+
+The map needs two Google Maps API keys (see Google Cloud Console →
+Google Maps Platform → Keys & Credentials):
+
+| Key | Where it goes | Restrict to |
+| --- | --- | --- |
+| Server key | `backend/.env` as `GOOGLE_MAPS_SERVER_KEY` | Geocoding API (+ your server IP once deployed) |
+| Browser key | `frontend/.env.local` as `VITE_GOOGLE_MAPS_API_KEY` | Maps JavaScript API + websites (`http://localhost:5173/*`, your domain) |
+
+```bash
+cp backend/.env.example backend/.env                # then fill in GOOGLE_MAPS_SERVER_KEY
+cp frontend/.env.example frontend/.env.local        # then fill in VITE_GOOGLE_MAPS_API_KEY
+```
+
+Restart `npm run dev` after editing env files.
+
+Endpoints:
+- `GET /api/fountains` – all fountains; add `?lat=..&lng=..&radius=5` (km) for nearby ones, nearest first
+- `GET /api/geocode?address=...` – `{ lat, lng, formattedAddress }` via the Geocoding API
+
+The fountain data in `backend/src/routes/fountains.js` is sample data; swap it
+for a database query that returns the same `{ id, name, lat, lng, description }` shape.
+
 ## Production
 
 ```bash

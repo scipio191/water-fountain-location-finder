@@ -41,3 +41,36 @@ button {
 button:hover {
   background: #eceef2;
 }
+
+.search {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.search input {
+  flex: 1;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #c5cad3;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.status {
+  margin: 0 0 1rem;
+  color: #5f6673;
+}
+
+.map-container {
+  height: 500px;
+  border: 1px solid #e3e6ec;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.map-error {
+  padding: 1rem;
+  border: 1px solid #f1c4c0;
+  border-radius: 8px;
+  background: #fdf2f1;
+}
