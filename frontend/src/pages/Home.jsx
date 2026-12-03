@@ -1,23 +1,17 @@
-import { useState } from 'react'
-import { useFetch } from '../hooks/useFetch.js'
+import MapView from '../components/MapView.jsx'
+import ListView from '../components/ListView.jsx'
 
-export default function Home() {
-  const [count, setCount] = useState(0)
-  const { data, error, loading } = useFetch('/health')
-
+export default function Home({ view = 'map' }) {
   return (
-    <section>
-      <h2>Home</h2>
-      <p>Your React app is up and running.</p>
+    <section className="home-page">
+      {/* Page title and short purpose statement. */}
+      <div className="page-heading">
+        <h2>Home</h2>
+        <p>Find your nearest drinking water fountain.</p>
+      </div>
 
-      <p>
-        Backend:{' '}
-        {loading && 'checking...'}
-        {error && 'unreachable (is the API running?)'}
-        {data && `${data.status} at ${new Date(data.time).toLocaleTimeString()}`}
-      </p>
-
-      <button onClick={() => setCount((c) => c + 1)}>Clicked {count} times</button>
+      {/* The map is the default; the list can be previewed with the view prop. */}
+      {view === 'map' ? <MapView /> : <ListView />}
     </section>
   )
 }
