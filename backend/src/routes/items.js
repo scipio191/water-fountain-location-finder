@@ -2,13 +2,6 @@ import { Router } from 'express'
 
 const router = Router()
 
-// Example in-memory data. Replace with a real database when you're ready.
-let nextId = 3
-const items = [
-  { id: 1, name: 'First item' },
-  { id: 2, name: 'Second item' },
-]
-
 router.get('/', (req, res) => {
   res.json(items)
 })
