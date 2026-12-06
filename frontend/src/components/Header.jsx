@@ -1,7 +1,8 @@
 export default function Header() {
   return (
     <header className="header">
-      <h1>My Project</h1>
+      {/* Shared site branding. */}
+      <h1>Water Fountain Finder</h1>
     </header>
   )
 }
