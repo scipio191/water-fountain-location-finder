@@ -10,7 +10,9 @@ export async function request(path, options = {}) {
   })
 
   if (!response.ok) {
-    throw new Error(`Request failed: ${response.status} ${response.statusText}`)
+    // Prefer the backend's { error: '...' } message when there is one.
+    const body = await response.json().catch(() => null)
+    throw new Error(body?.error ?? `Request failed: ${response.status} ${response.statusText}`)
   }
 
   return response.json()

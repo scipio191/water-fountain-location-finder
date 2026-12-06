@@ -24,7 +24,9 @@ my-project/
 │       └── styles/        Global CSS
 ├── backend/               Express API
 │   └── src/
-│       ├── routes/        One file per resource (items.js is an example)
+│       ├── routes/        One file per resource (fountains.js, geocode.js, ...)
+│       ├── queries/       Fountain database queries and the /api/fountains routes (TypeScript)
+│       ├── db.ts          Postgres connection (reads DATABASE_URL)
 │       └── server.js      App setup, API mounting, serves built frontend
 ├── package.json           Workspace root with combined scripts
 ├── .gitignore
@@ -33,7 +35,7 @@ my-project/
 
 ## Getting started
 
-Requires Node 20 or newer.
+Requires Node 22.18 or newer (the backend runs its `.ts` files directly with Node's built-in TypeScript support).
 
 ```bash
 npm install     # installs frontend and backend dependencies in one go
@@ -53,7 +55,7 @@ Google Maps Platform → Keys & Credentials):
 
 | Key | Where it goes | Restrict to |
 | --- | --- | --- |
-| Server key | `backend/.env` as `GOOGLE_MAPS_SERVER_KEY` | Geocoding API (+ your server IP once deployed) |
+| Server key | `backend/.env` as `GOOGLE_MAPS_SERVER_KEY` | Geocoding API, Routes API (+ your server IP once deployed) |
 | Browser key | `frontend/.env.local` as `VITE_GOOGLE_MAPS_API_KEY` | Maps JavaScript API + websites (`http://localhost:5173/*`, your domain) |
 
 ```bash
@@ -66,9 +68,30 @@ Restart `npm run dev` after editing env files.
 Endpoints:
 - `GET /api/fountains` – all fountains; add `?lat=..&lng=..&radius=5` (km) for nearby ones, nearest first
 - `GET /api/geocode?address=...` – `{ lat, lng, formattedAddress }` via the Geocoding API
+- `GET /api/directions?fromLat=..&fromLng=..&toLat=..&toLng=..` – walking route via the Routes API:
+  `{ distanceText, durationText, path: [{ lat, lng }], steps: [{ instruction, distanceText }] }`
 
-The fountain data in `backend/src/routes/fountains.js` is sample data; swap it
-for a database query that returns the same `{ id, name, lat, lng, description }` shape.
+## Fountain database
+
+Fountain data comes from the Postgres database in the separate
+`water-fountain-location-finder-db` project (the `fountains.fountain_details` view).
+Start it before running the app:
+
+```bash
+cd ../water-fountain-location-finder-db
+docker compose up -d
+```
+
+Then set `DATABASE_URL` in `backend/.env`. That project's compose file maps
+Postgres to port **5433** on your machine:
+
+```
+DATABASE_URL=postgresql://postgres:secret@localhost:5433/appdb
+```
+
+The backend turns each row's `location` text (`"54.584965, -5.914849"`) into
+numbers and returns a list of `{ id, name, lat, lng, address, openingHours, statusId, status }`.
+Rows with a missing or malformed location are skipped and logged.
 
 ## Production
 

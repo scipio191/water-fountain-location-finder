@@ -1,27 +1,48 @@
 :root {
+  /* Shared interface palette. */
+  --color-primary: #1e40af;
+  --color-secondary: #0f766e;
+  --color-background: #f1f5f9;
+  --color-surface: #ffffff;
+  --color-text: #1e293b;
+  --color-text-secondary: #64748b;
+  --color-border: #cbd5e1;
+  --color-map-placeholder: #e8f1f5;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   line-height: 1.5;
-  color: #1f2430;
-  background-color: #ffffff;
+  color: var(--color-text);
+  background-color: var(--color-background);
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
 }
 
 main {
-  max-width: 960px;
+  width: 100%;
+  max-width: 1600px;
   margin: 0 auto;
-  padding: 1.5rem;
+  padding: 1.75rem 2rem;
 }
 
 .header {
   padding: 1rem 1.5rem;
-  border-bottom: 1px solid #e3e6ec;
+  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-primary);
+  color: var(--color-surface);
 }
 
 .header h1 {
@@ -31,46 +52,297 @@ main {
 
 button {
   padding: 0.5rem 1rem;
-  border: 1px solid #c5cad3;
+  border: 1px solid var(--color-border);
   border-radius: 6px;
-  background: #f5f6f8;
+  background: var(--color-surface);
   cursor: pointer;
   font: inherit;
 }
 
 button:hover {
-  background: #eceef2;
+  background: var(--color-background);
 }
 
-.search {
+.home-page,
+.settings-page {
+  width: 100%;
+  min-width: 0;
+}
+
+.page-heading {
+  margin-bottom: 1.5rem;
+}
+
+.page-heading h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+
+.page-heading p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 0.95rem;
+}
+
+.map-view,
+.list-view,
+.settings-page {
   display: flex;
-  gap: 0.5rem;
-  margin-bottom: 0.5rem;
+  flex-direction: column;
+  gap: 1rem;
 }
 
-.search input {
-  flex: 1;
-  padding: 0.5rem 0.75rem;
-  border: 1px solid #c5cad3;
+.navigation-section {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.navigation-placeholder {
+  min-width: 0;
+  padding: 1rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: 6px;
-  font: inherit;
 }
 
-.status {
-  margin: 0 0 1rem;
-  color: #5f6673;
+.navigation-label {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: var(--color-text);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.navigation-placeholder p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 0.95rem;
+}
+
+.map-layout {
+  display: grid;
+  /* Keep the map wider than the directions panel on desktop. */
+  grid-template-columns:
+    minmax(0, 7fr) minmax(0, 3fr);
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.map-panel,
+.directions-section {
+  min-width: 0;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+
+.map-panel {
+  padding: 1rem;
+}
+
+.map-panel h3,
+.directions-section h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.map-panel h3 {
+  margin-bottom: 1rem;
 }
 
 .map-container {
-  height: 500px;
-  border: 1px solid #e3e6ec;
-  border-radius: 8px;
+  width: 100%;
+  min-height: 400px;
+  height: clamp(400px, 52vh, 600px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-map-placeholder);
+  border: 1px solid var(--color-border);
+  border-radius: 5px;
+  color: var(--color-secondary);
+  /* Clip the live map to the rounded corners. */
   overflow: hidden;
 }
 
+.map-container p {
+  margin: 0;
+}
+
+.directions-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.directions-section h3 {
+  padding: 1rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.directions-placeholder {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  text-align: center;
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+}
+
+.results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.fountain-results {
+  min-height: 400px;
+  padding: 1.25rem;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  border-radius: 8px;
+}
+
+.pagination-section {
+  text-align: right;
+}
+
+.settings-page > h2,
+.list-view > h3,
+.settings-section > h3 {
+  margin: 0;
+}
+
+.settings-section {
+  min-height: 110px;
+  padding: 1.25rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+
+.results-header p,
+.fountain-results p,
+.pagination-section p {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 900px) {
+  main {
+    padding: 1.25rem;
+  }
+
+  /* Stack the panels when a side-by-side layout gets too narrow. */
+  .map-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .directions-placeholder {
+    min-height: 120px;
+  }
+}
+
+@media (max-width: 600px) {
+  /* Use tighter page and map dimensions on small screens. */
+  main {
+    padding: 1rem;
+  }
+
+  .navigation-section {
+    grid-template-columns: 1fr;
+  }
+
+  .map-container {
+    min-height: 280px;
+    height: 40vh;
+  }
+
+  .page-heading h2 {
+    font-size: 1.5rem;
+  }
+
+  .fountain-results {
+    min-height: 250px;
+  }
+}
+
+/* Starting location search inside the navigation card. */
+.navigation-search {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.navigation-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  font: inherit;
+  color: var(--color-text);
+}
+
+.navigation-search input:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+/* Result count / search feedback above the map. */
+.map-panel .map-status {
+  margin: -0.5rem 0 1rem;
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+}
+
+/* Route summary and turn-by-turn steps in the directions panel. */
+.directions-content {
+  flex: 1;
+  padding: 1rem;
+  overflow-y: auto;
+  /* Match the map height so long routes scroll instead of stretching the page. */
+  max-height: clamp(400px, 52vh, 600px);
+}
+
+.directions-summary {
+  margin: 0 0 0.75rem;
+  font-size: 0.95rem;
+}
+
+.directions-steps {
+  margin: 0;
+  padding-left: 1.25rem;
+  font-size: 0.875rem;
+}
+
+.directions-steps li {
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.directions-steps li:last-child {
+  border-bottom: none;
+}
+
+.step-distance {
+  display: block;
+  color: var(--color-text-secondary);
+  font-size: 0.8rem;
+}
+
+/* Shown in place of the map when the browser key is missing. */
 .map-error {
+  margin: 0;
   padding: 1rem;
   border: 1px solid #f1c4c0;
-  border-radius: 8px;
+  border-radius: 5px;
   background: #fdf2f1;
 }

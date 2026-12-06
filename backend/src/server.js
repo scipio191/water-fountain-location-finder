@@ -3,8 +3,9 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import express from 'express'
 import itemsRouter from './routes/items.js'
-import fountainsRouter from './routes/fountains.js'
+import fountainsRouter from './queries/routes.ts'
 import geocodeRouter from './routes/geocode.js'
+import directionsRouter from './routes/directions.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -27,6 +28,7 @@ app.get('/api/health', (req, res) => {
 app.use('/api/items', itemsRouter)
 app.use('/api/fountains', fountainsRouter)
 app.use('/api/geocode', geocodeRouter)
+app.use('/api/directions', directionsRouter)
 
 // Any other /api path is a 404 (JSON, not the frontend's index.html)
 app.use('/api', (req, res) => {
