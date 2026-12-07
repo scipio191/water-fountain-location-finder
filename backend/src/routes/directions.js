@@ -4,7 +4,7 @@ const router = Router()
 
 // Google's encoded polyline format -> [{ lat, lng }, ...]
 // https://developers.google.com/maps/documentation/utilities/polylinealgorithm
-function decodePolyline(encoded) {
+export function decodePolyline(encoded) {
   const points = []
   let index = 0
   let lat = 0

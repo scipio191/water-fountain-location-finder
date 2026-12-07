@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import FountainMap from './FountainMap.jsx'
 import { api } from '../services/api.js'
+import { findNearestWorking } from '../utils/fountains.js'
 
 // How far around a searched starting location to look for fountains (km).
 const SEARCH_RADIUS_KM = 5
-// Status 1 is "Ok"; directions only go to working fountains automatically.
-const WORKING_STATUS_ID = 1
 
 export default function MapView() {
   const [fountains, setFountains] = useState([])
@@ -68,8 +67,8 @@ export default function MapView() {
       setSearchLocation(start)
       setFountains(nearby)
 
-      // `nearby` is sorted nearest first
-      const nearest = nearby.find((f) => f.statusId === WORKING_STATUS_ID)
+      // `nearby` is sorted nearest first; closed or broken fountains are skipped
+      const nearest = findNearestWorking(nearby)
       if (nearest) {
         setSelectedFountain(nearest)
         setStatus(`Nearest working fountain: ${nearest.name} (${nearest.distanceKm} km away)`)

@@ -40,13 +40,9 @@ export function parseLocation(location: string | null): { lat: number; lng: numb
   return { lat, lng };
 }
 
-// Loads every fountain and converts it into the list the map uses.
+// Converts database rows into the list the map uses.
 // Rows without a usable location are skipped, with a warning in the console.
-export async function getFountains(): Promise<Fountain[]> {
-  const rows = await queryMany<FountainDetail>(
-    "SELECT * FROM fountains.fountain_details ORDER BY id"
-  );
-
+export function toFountains(rows: FountainDetail[]): Fountain[] {
   const fountains: Fountain[] = [];
   for (const row of rows) {
     const coords = parseLocation(row.location);
@@ -66,6 +62,40 @@ export async function getFountains(): Promise<Fountain[]> {
     });
   }
   return fountains;
+}
+
+// Loads every fountain from the database.
+export async function getFountains(): Promise<Fountain[]> {
+  const rows = await queryMany<FountainDetail>(
+    "SELECT * FROM fountains.fountain_details ORDER BY id"
+  );
+  return toFountains(rows);
+}
+
+// Great-circle distance in kilometres between two lat/lng points
+export function distanceKm(lat1: number, lng1: number, lat2: number, lng2: number): number {
+  const toRad = (deg: number) => (deg * Math.PI) / 180;
+  const dLat = toRad(lat2 - lat1);
+  const dLng = toRad(lng2 - lng1);
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+  return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+// Fountains within `radiusKm` of a point, nearest first, each with
+// `distanceKm` added (rounded to 2 decimal places).
+export function findNearby(
+  fountains: Fountain[],
+  lat: number,
+  lng: number,
+  radiusKm: number
+): (Fountain & { distanceKm: number })[] {
+  return fountains
+    .map((f) => ({ ...f, distanceKm: distanceKm(lat, lng, f.lat, f.lng) }))
+    .filter((f) => f.distanceKm <= radiusKm)
+    .sort((a, b) => a.distanceKm - b.distanceKm)
+    .map((f) => ({ ...f, distanceKm: Math.round(f.distanceKm * 100) / 100 }));
 }
 
 export function updateFountainStatus(fountainId: number, statusId: number) {

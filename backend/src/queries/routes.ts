@@ -1,18 +1,7 @@
 import { Router } from "express";
-import { getFountains, updateFountainStatus } from "./items.ts";
+import { findNearby, getFountains, updateFountainStatus } from "./items.ts";
 
 const router = Router();
-
-// Great-circle distance in kilometres between two lat/lng points
-function distanceKm(lat1: number, lng1: number, lat2: number, lng2: number): number {
-  const toRad = (deg: number) => (deg * Math.PI) / 180;
-  const dLat = toRad(lat2 - lat1);
-  const dLng = toRad(lng2 - lng1);
-  const a =
-    Math.sin(dLat / 2) ** 2 +
-    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
-  return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-}
 
 // GET /api/fountains                         -> all fountains
 // GET /api/fountains?lat=..&lng=..&radius=2  -> fountains within `radius` km
@@ -55,13 +44,7 @@ router.get("/", async (req, res) => {
     return res.json(fountains);
   }
 
-  const nearby = fountains
-    .map((f) => ({ ...f, distanceKm: distanceKm(latNum, lngNum, f.lat, f.lng) }))
-    .filter((f) => f.distanceKm <= radiusKm)
-    .sort((a, b) => a.distanceKm - b.distanceKm)
-    .map((f) => ({ ...f, distanceKm: Math.round(f.distanceKm * 100) / 100 }));
-
-  res.json(nearby);
+  res.json(findNearby(fountains, latNum, lngNum, radiusKm));
 });
 
 // PATCH /api/fountains/:id/status   body: { "statusId": 3 }

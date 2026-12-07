@@ -71,6 +71,25 @@ Endpoints:
 - `GET /api/directions?fromLat=..&fromLng=..&toLat=..&toLng=..` – walking route via the Routes API:
   `{ distanceText, durationText, path: [{ lat, lng }], steps: [{ instruction, distanceText }] }`
 
+## Tests
+
+Unit tests use Node's built-in test runner (`node:test`), so there is nothing extra to install.
+
+```bash
+npm test                 # everything
+npm test -w backend      # backend only
+npm test -w frontend     # frontend only
+```
+
+- `backend/test/` – location parsing, distance and nearby search, and the
+  `/api/fountains`, `/api/geocode` and `/api/directions` routes. The database
+  and Google APIs are replaced with fakes, so the tests need no running
+  Postgres, API key or internet connection.
+- `frontend/src/**/*.test.js` – the list filtering, paging and nearest-fountain
+  helpers in `frontend/src/utils/fountains.js`.
+
+Name new test files `*.test.js` and they are picked up automatically.
+
 ## Fountain database
 
 Fountain data comes from the Postgres database in the separate

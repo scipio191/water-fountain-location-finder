@@ -39,10 +39,46 @@ main {
 }
 
 .header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
   padding: 1rem 1.5rem;
   border-bottom: 1px solid var(--color-border);
   background-color: var(--color-primary);
   color: var(--color-surface);
+}
+
+/* Page links in the top bar. */
+.header-nav {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.nav-link {
+  padding: 0.4rem 0.85rem;
+  border-radius: 6px;
+  color: var(--color-surface);
+  text-decoration: none;
+  font-size: 0.95rem;
+  opacity: 0.85;
+}
+
+.nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  opacity: 1;
+}
+
+.nav-link:focus-visible {
+  outline: 2px solid var(--color-surface);
+  outline-offset: 2px;
+}
+
+.nav-link.active {
+  background-color: rgba(255, 255, 255, 0.2);
+  font-weight: 600;
+  opacity: 1;
 }
 
 .header h1 {
@@ -212,7 +248,96 @@ button:hover {
 }
 
 .pagination-section {
-  text-align: right;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.pagination-label {
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+button:disabled:hover {
+  background: var(--color-surface);
+}
+
+/* List page: search box and status filter. */
+.list-filters {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.list-filters input,
+.list-filters select {
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.list-filters input {
+  min-width: 220px;
+}
+
+/* List page: one row per fountain. */
+.fountain-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fountain-item {
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.fountain-item:first-child {
+  padding-top: 0;
+}
+
+.fountain-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.fountain-item-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.2rem;
+}
+
+.fountain-item-detail {
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+}
+
+.status-badge {
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.status-badge.working {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.status-badge.not-working {
+  background-color: #f1f5f9;
+  color: #475569;
 }
 
 .settings-page > h2,
@@ -259,6 +384,13 @@ button:hover {
 
   .navigation-section {
     grid-template-columns: 1fr;
+  }
+
+  .list-filters,
+  .list-filters input,
+  .list-filters select {
+    width: 100%;
+    min-width: 0;
   }
 
   .map-container {
