@@ -1,5 +1,6 @@
 import Header from './components/Header.jsx'
-import Homeimport FountainList from './pages/FountainList.jsx'
+import Home from './pages/Home.jsx'
+import FountainList from './pages/FountainList.jsx'
 import { useHashRoute } from './hooks/useHashRoute.js'
 
 // Pages reachable from the top bar. Add a page here and in Header.jsx.
