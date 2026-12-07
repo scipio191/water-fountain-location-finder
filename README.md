@@ -71,25 +71,6 @@ Endpoints:
 - `GET /api/directions?fromLat=..&fromLng=..&toLat=..&toLng=..` – walking route via the Routes API:
   `{ distanceText, durationText, path: [{ lat, lng }], steps: [{ instruction, distanceText }] }`
 
-## Tests
-
-Unit tests use Node's built-in test runner (`node:test`), so there is nothing extra to install.
-
-```bash
-npm test                 # everything
-npm test -w backend      # backend only
-npm test -w frontend     # frontend only
-```
-
-- `backend/test/` – location parsing, distance and nearby search, and the
-  `/api/fountains`, `/api/geocode` and `/api/directions` routes. The database
-  and Google APIs are replaced with fakes, so the tests need no running
-  Postgres, API key or internet connection.
-- `frontend/src/**/*.test.js` – the list filtering, paging and nearest-fountain
-  helpers in `frontend/src/utils/fountains.js`.
-
-Name new test files `*.test.js` and they are picked up automatically.
-
 ## Fountain database
 
 Fountain data comes from the Postgres database in the separate
@@ -112,6 +93,32 @@ The backend turns each row's `location` text (`"54.584965, -5.914849"`) into
 numbers and returns a list of `{ id, name, lat, lng, address, openingHours, statusId, status }`.
 Rows with a missing or malformed location are skipped and logged.
 
+## Testing
+
+The project has unit tests for the backend and frontend. They use Node's
+built-in test runner, so there's nothing extra to install. Run them from the
+repo root:
+
+```bash
+npm test                 # all tests
+npm test -w backend      # backend only
+npm test -w frontend     # frontend only
+```
+
+Each run ends with a summary (`# pass` / `# fail`); any failing test is listed
+as `not ok` with the reason underneath.
+
+The tests use fake versions of the database and Google's APIs, so they don't
+need Docker, an API key or an internet connection.
+
+| Location | What's tested |
+| --- | --- |
+| `backend/test/` | Location parsing, distance and nearby search, and the `/api/fountains`, `/api/geocode` and `/api/directions` routes |
+| `frontend/src/utils/fountains.test.js` | List search and status filter, paging, and choosing the nearest working fountain |
+
+To add a test, create a file ending in `.test.js` (in `backend/test/`, or next
+to the code under `frontend/src/`); `npm test` picks it up automatically.
+
 ## Production
 
 ```bash
@@ -126,6 +133,7 @@ npm start       # Express serves the API and the built frontend on one port
 | `npm run dev`   | Start backend (auto-restart) and frontend together |
 | `npm run build` | Build the frontend for production                 |
 | `npm start`     | Run the backend, serving `frontend/dist` if built |
+| `npm test`      | Run all unit tests (see [Testing](#testing))      |
 
 ## Adding an API endpoint
 
